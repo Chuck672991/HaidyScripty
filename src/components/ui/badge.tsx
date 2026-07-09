@@ -10,6 +10,7 @@ const badgeVariants = cva(
         neutral: "border-border-strong bg-surface-elevated text-foreground-muted",
         signal: "border-accent-signal/30 bg-accent-signal/10 text-accent-signal",
         link: "border-accent-link/30 bg-accent-link/10 text-accent-link",
+        peach: "border-accent-peach/30 bg-accent-peach/10 text-accent-peach",
       },
     },
     defaultVariants: { variant: "neutral" },

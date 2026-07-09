@@ -11,7 +11,7 @@ export function ScriptCard({ script }: { script: Script }) {
       className="group flex flex-col rounded-xl border border-border bg-surface p-6 transition-colors hover:border-border-strong hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-link focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
       <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="signal">{script.timeSavedLabel}</Badge>
+        <Badge variant="peach">{script.timeSavedLabel}</Badge>
         <Badge variant="neutral">{COMPLEXITY_LABELS[script.complexity]}</Badge>
       </div>
 

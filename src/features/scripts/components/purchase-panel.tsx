@@ -7,7 +7,7 @@ import type { Script } from "@/types";
 export function PurchasePanel({ script }: { script: Script }) {
   return (
     <div className="h-fit rounded-xl border border-border bg-surface p-6 lg:sticky lg:top-8">
-      <Badge variant="signal">{script.timeSavedLabel}</Badge>
+      <Badge variant="peach">{script.timeSavedLabel}</Badge>
 
       <p className="mt-4 font-display text-3xl font-semibold text-accent-signal">
         {formatScriptPrice(script)}

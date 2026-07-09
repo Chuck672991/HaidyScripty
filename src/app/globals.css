@@ -12,34 +12,40 @@
 @import "@fontsource/jetbrains-mono/500.css";
 
 /*
-  DESIGN TOKENS — "Command Palette" theme
+  DESIGN TOKENS — "Vice City" theme
   ----------------------------------------------------------------
   Rationale (see /docs/DESIGN.md for the full brief):
-  - Dark-first, developer-native surface. Off-black, never pure #000.
+  - Dark-first, developer-native surface: deep navy ("Ocean Night"),
+    never pure #000.
   - Elevation via lightness steps, not drop shadows (dark-mode UIs
-    lose shadow legibility).
-  - Two accents, each with one job, so neither gets diluted:
-      --accent-signal (amber)  -> primary actions, price, "time saved"
-      --accent-link  (violet) -> AI assistant, interactive/nav states
+    lose shadow legibility). Neon glow (--accent-glow) is a separate,
+    deliberate hover treatment for discovery surfaces — not elevation.
+  - Four accents, each with exactly one job, so none gets diluted:
+      --accent-signal (Sunset Pink)  -> primary CTAs / buy actions
+      --accent-link   (Vice Cyan)    -> AI assistant, interactive/nav, borders
+      --accent-glow    (Neon Purple) -> decorative hover-glow accent only
+      --accent-peach   (Miami Peach) -> the "time saved" badge only
   - Signature motif: everything "shortcut-shaped" (kbd keys, command
     palette, terminal chrome) uses --font-mono + the .kbd component.
 */
 
 :root {
-  --background: #111113;
-  --surface: #17181b;
-  --surface-elevated: #1e1f23;
-  --border: #2a2b2f;
-  --border-strong: #38393f;
+  --background: #0b0f2b;
+  --surface: #131a3f;
+  --surface-elevated: #1b2454;
+  --border: rgba(0, 240, 255, 0.14);
+  --border-strong: rgba(0, 240, 255, 0.32);
 
-  --foreground: #ededf0;
-  --foreground-muted: #9a9aa2;
-  --foreground-subtle: #6b6c74;
+  --foreground: #f4f5fc;
+  --foreground-muted: #9da3c9;
+  --foreground-subtle: #6c7299;
 
-  --accent-signal: #f4b740;
-  --accent-signal-foreground: #191305;
-  --accent-link: #7c7cf8;
-  --accent-link-foreground: #ffffff;
+  --accent-signal: #ff5ca8;
+  --accent-signal-foreground: #1a0a20;
+  --accent-link: #00f0ff;
+  --accent-link-foreground: #0b0f2b;
+  --accent-glow: #bc6cff;
+  --accent-peach: #ffb86b;
 
   --success: #4ade80;
   --danger: #f87171;
@@ -66,6 +72,8 @@
   --color-accent-signal-foreground: var(--accent-signal-foreground);
   --color-accent-link: var(--accent-link);
   --color-accent-link-foreground: var(--accent-link-foreground);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-peach: var(--accent-peach);
 
   --color-success: var(--success);
   --color-danger: var(--danger);
@@ -103,7 +111,7 @@ body {
   border-bottom-width: 2px;
   border-radius: var(--radius-sm);
   padding: 0.125rem 0.5rem;
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--accent-link) 8%, transparent);
 }
 
 /* Active state for a `.kbd` used as a toggleable filter/sort chip
@@ -114,4 +122,18 @@ body {
   border-color: var(--accent-link);
   background: color-mix(in srgb, var(--accent-link) 12%, transparent);
   color: var(--accent-link);
+}
+
+/* Vice City signature hover treatment for discovery surfaces (category
+   tiles): a neon glow, not an elevation shift. Deliberately scoped to
+   the app's primary "browse" surfaces, not every card, so it stays a
+   highlight rather than becoming visual noise. */
+.glow-hover {
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.glow-hover:hover {
+  border-color: var(--accent-glow);
+  box-shadow: 0 0 28px color-mix(in srgb, var(--accent-glow) 28%, transparent);
 }

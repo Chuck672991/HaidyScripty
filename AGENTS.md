@@ -102,14 +102,17 @@ when these are ignored. Follow them precisely, not just in spirit:
 
 ## Design system
 
-Full brief: `docs/DESIGN.md`. Summary: dark-first ("Command Palette"
-theme), off-black surfaces with elevation instead of shadows, two accents
-with exactly one job each (`accent-signal` = buy/primary,
-`accent-link` = AI/interactive), Space Grotesk for display type, Inter for
-body, JetBrains Mono for anything shortcut/code-shaped. The signature
-motif — shortcuts rendered as physical keycaps (`<Kbd>`), and a ⌘K command
-palette as the primary way to reach search/AI — should show up consistently,
-not just on the homepage.
+Full brief: `docs/DESIGN.md`. Summary: dark-first ("Vice City" theme — a
+Miami-dusk retrowave palette, applied app-wide via a Claude Design handoff),
+navy surfaces with elevation instead of shadows (plus a deliberate neon-glow
+hover exception on discovery surfaces, see `.glow-hover`), four accents with
+exactly one job each (`accent-signal` = buy/primary pink, `accent-link` =
+AI/interactive cyan, `accent-glow` = decorative hover-glow purple,
+`accent-peach` = time-saved badge only), Space Grotesk for display type,
+Inter for body, JetBrains Mono for anything shortcut/code-shaped. The
+signature motif — shortcuts rendered as physical keycaps (`<Kbd>`), and a
+⌘K command palette as the primary way to reach search/AI — should show up
+consistently, not just on the homepage.
 
 `npx shadcn@latest init` was **not** run in the environment this scaffold
 was built in (no external network access there). If you want additional
