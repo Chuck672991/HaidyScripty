@@ -5,8 +5,8 @@ import { CategorySidebar } from "@/features/categories/components/category-sideb
 import { CategoryToolbar } from "@/features/categories/components/category-toolbar";
 import { ScriptCard } from "@/features/scripts/components/script-card";
 import {
+  computeCategoryFilterCounts,
   filterScripts,
-  getAvailableTags,
   parseCategoryFilters,
   sortScripts,
 } from "@/features/categories/lib/filters";
@@ -38,7 +38,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   ]);
 
   const filters = parseCategoryFilters(rawSearchParams);
-  const availableTags = getAvailableTags(scripts);
+  const counts = computeCategoryFilterCounts(scripts);
   const visibleScripts = sortScripts(filterScripts(scripts, filters), filters.sort);
   const basePath = `/categories/${category.slug}`;
 
@@ -55,7 +55,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       </header>
 
       <div className="mt-12 flex flex-col gap-10 lg:flex-row">
-        <CategorySidebar basePath={basePath} filters={filters} availableTags={availableTags} />
+        <CategorySidebar basePath={basePath} filters={filters} counts={counts} />
 
         <div className="min-w-0 flex-1">
           <CategoryToolbar basePath={basePath} filters={filters} resultCount={visibleScripts.length} />

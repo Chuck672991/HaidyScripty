@@ -1,7 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FilterChip } from "./filter-chip";
-import { buildCategoryHref, toggleTag, type CategoryFilterState } from "../lib/filters";
+import {
+  buildCategoryHref,
+  toggleTag,
+  type CategoryFilterCounts,
+  type CategoryFilterState,
+} from "../lib/filters";
 import type { ScriptComplexity } from "@/types";
 
 const COMPLEXITY_OPTIONS: { value: ScriptComplexity; label: string }[] = [
@@ -18,12 +23,13 @@ const PRICE_OPTIONS: { value: "free" | "paid"; label: string }[] = [
 interface CategorySidebarProps {
   basePath: string;
   filters: CategoryFilterState;
-  availableTags: string[];
+  counts: CategoryFilterCounts;
 }
 
-export function CategorySidebar({ basePath, filters, availableTags }: CategorySidebarProps) {
+export function CategorySidebar({ basePath, filters, counts }: CategorySidebarProps) {
   const hasActiveFilters =
     filters.complexity !== "all" || filters.price !== "all" || filters.tags.length > 0;
+  const availableTags = Object.keys(counts.tags).sort();
 
   return (
     <aside className="w-full shrink-0 lg:w-56">
@@ -51,7 +57,7 @@ export function CategorySidebar({ basePath, filters, availableTags }: CategorySi
               complexity: filters.complexity === option.value ? "all" : option.value,
             })}
           >
-            {option.label}
+            <ChipLabel label={option.label} count={counts.complexity[option.value]} />
           </FilterChip>
         ))}
       </FilterGroup>
@@ -66,7 +72,7 @@ export function CategorySidebar({ basePath, filters, availableTags }: CategorySi
               price: filters.price === option.value ? "all" : option.value,
             })}
           >
-            {option.label}
+            <ChipLabel label={option.label} count={counts.price[option.value]} />
           </FilterChip>
         ))}
       </FilterGroup>
@@ -79,12 +85,20 @@ export function CategorySidebar({ basePath, filters, availableTags }: CategorySi
               active={filters.tags.includes(tag)}
               href={buildCategoryHref(basePath, { ...filters, tags: toggleTag(filters.tags, tag) })}
             >
-              {tag}
+              <ChipLabel label={tag} count={counts.tags[tag]} />
             </FilterChip>
           ))}
         </FilterGroup>
       )}
     </aside>
+  );
+}
+
+function ChipLabel({ label, count }: { label: string; count: number }) {
+  return (
+    <>
+      {label} <span className="opacity-60">({count})</span>
+    </>
   );
 }
 

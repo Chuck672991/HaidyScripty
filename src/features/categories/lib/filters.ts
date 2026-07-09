@@ -43,9 +43,31 @@ export function parseCategoryFilters(searchParams: RawSearchParams): CategoryFil
   };
 }
 
-/** Compatibility tags actually present in this category, for building tag chips. */
-export function getAvailableTags(scripts: Script[]): string[] {
-  return Array.from(new Set(scripts.flatMap((script) => script.compatibility))).sort();
+export interface CategoryFilterCounts {
+  complexity: Record<ScriptComplexity, number>;
+  price: Record<"free" | "paid", number>;
+  tags: Record<string, number>;
+}
+
+/**
+ * How many scripts in this category match each filter option, computed
+ * over the full unfiltered category so counts stay stable as the user
+ * toggles filters (rather than re-faceting on every change).
+ */
+export function computeCategoryFilterCounts(scripts: Script[]): CategoryFilterCounts {
+  const complexity: Record<ScriptComplexity, number> = { beginner: 0, intermediate: 0, pro: 0 };
+  const price: Record<"free" | "paid", number> = { free: 0, paid: 0 };
+  const tags: Record<string, number> = {};
+
+  for (const script of scripts) {
+    complexity[script.complexity]++;
+    price[script.pricingModel === "free" ? "free" : "paid"]++;
+    for (const tag of script.compatibility) {
+      tags[tag] = (tags[tag] ?? 0) + 1;
+    }
+  }
+
+  return { complexity, price, tags };
 }
 
 function matchesPriceFilter(pricingModel: PricingModel, price: PriceFilter): boolean {
