@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { formatScriptPrice } from "@/lib/format";
+import { formatScriptPrice, getPriceColorClass } from "@/lib/format";
 import { COMPLEXITY_LABELS } from "@/features/scripts/lib/labels";
 import type { Script } from "@/types";
 
@@ -27,7 +27,7 @@ export function ScriptCard({ script }: { script: Script }) {
       </div>
 
       <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
-        <span className="font-display text-sm font-semibold text-accent-signal">
+        <span className={`font-display text-sm font-semibold ${getPriceColorClass(script)}`}>
           {formatScriptPrice(script)}
         </span>
         <span className="text-sm text-accent-link">View details &rarr;</span>

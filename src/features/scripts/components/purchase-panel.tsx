@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Kbd } from "@/components/ui/kbd";
 import { PurchaseButton } from "@/features/checkout/components/purchase-button";
-import { formatScriptPrice } from "@/lib/format";
+import { formatScriptPrice, getPriceColorClass } from "@/lib/format";
 import type { Script } from "@/types";
 
 export function PurchasePanel({ script }: { script: Script }) {
@@ -9,7 +9,7 @@ export function PurchasePanel({ script }: { script: Script }) {
     <div className="h-fit rounded-xl border border-border bg-surface p-6 lg:sticky lg:top-8">
       <Badge variant="peach">{script.timeSavedLabel}</Badge>
 
-      <p className="mt-4 font-display text-3xl font-semibold text-accent-signal">
+      <p className={`mt-4 font-display text-3xl font-semibold ${getPriceColorClass(script)}`}>
         {formatScriptPrice(script)}
       </p>
 

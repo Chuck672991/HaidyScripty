@@ -101,6 +101,16 @@ export function toggleTag(tags: string[], tag: string): string[] {
   return tags.includes(tag) ? tags.filter((t) => t !== tag) : [...tags, tag];
 }
 
+/** How many distinct filters are active — drives the sidebar's "Clear"
+ * link visibility and the mobile drawer trigger's count badge. */
+export function countActiveFilters(filters: CategoryFilterState): number {
+  return (
+    (filters.complexity !== "all" ? 1 : 0) +
+    (filters.price !== "all" ? 1 : 0) +
+    filters.tags.length
+  );
+}
+
 /** Serializes filter state back into a query string, omitting default values. */
 export function buildCategoryHref(basePath: string, filters: CategoryFilterState): string {
   const params = new URLSearchParams();

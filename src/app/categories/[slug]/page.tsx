@@ -3,9 +3,12 @@ import { notFound } from "next/navigation";
 import { catalog } from "@/services/catalog";
 import { CategorySidebar } from "@/features/categories/components/category-sidebar";
 import { CategoryToolbar } from "@/features/categories/components/category-toolbar";
+import { CategoryEmptyState } from "@/features/categories/components/category-empty-state";
+import { MobileFilterDrawer } from "@/features/categories/components/mobile-filter-drawer";
 import { ScriptCard } from "@/features/scripts/components/script-card";
 import {
   computeCategoryFilterCounts,
+  countActiveFilters,
   filterScripts,
   parseCategoryFilters,
   sortScripts,
@@ -54,8 +57,16 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
         <p className="mt-3 text-foreground-muted">{category.description}</p>
       </header>
 
+      <div className="mt-8 lg:hidden">
+        <MobileFilterDrawer activeFilterCount={countActiveFilters(filters)}>
+          <CategorySidebar basePath={basePath} filters={filters} counts={counts} />
+        </MobileFilterDrawer>
+      </div>
+
       <div className="mt-12 flex flex-col gap-10 lg:flex-row">
-        <CategorySidebar basePath={basePath} filters={filters} counts={counts} />
+        <div className="hidden lg:block lg:w-56 lg:shrink-0">
+          <CategorySidebar basePath={basePath} filters={filters} counts={counts} />
+        </div>
 
         <div className="min-w-0 flex-1">
           <CategoryToolbar basePath={basePath} filters={filters} resultCount={visibleScripts.length} />
@@ -67,9 +78,7 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
               ))}
             </div>
           ) : (
-            <p className="mt-12 text-center text-foreground-muted">
-              No shortcuts match these filters yet.
-            </p>
+            <CategoryEmptyState basePath={basePath} filters={filters} />
           )}
         </div>
       </div>

@@ -124,6 +124,17 @@ body {
   color: var(--accent-link);
 }
 
+/* Hover feedback for interactive (non-zero-count) filter/sort chips only
+   — the CLI-install and hero ⌘K `<Kbd>` instances don't opt into this,
+   so hovering them stays inert as before. `:not(.kbd-active)` avoids
+   fighting the active state's own border color. */
+.kbd-interactive {
+  transition: border-color 0.15s;
+}
+.kbd-interactive:hover:not(.kbd-active) {
+  border-color: var(--accent-link);
+}
+
 /* Vice City signature hover treatment for discovery surfaces (category
    tiles): a neon glow, not an elevation shift. Deliberately scoped to
    the app's primary "browse" surfaces, not every card, so it stays a
@@ -136,4 +147,95 @@ body {
 .glow-hover:hover {
   border-color: var(--accent-glow);
   box-shadow: 0 0 28px color-mix(in srgb, var(--accent-glow) 28%, transparent);
+}
+
+/* Deeper 3D press treatment for the one keycap that's meant to feel
+   "alive" (the hero command-palette trigger's ⌘K, via <Kbd animated>).
+   A brighter inset top highlight reads as a lit top face; the darker
+   bottom border reads as the shaded underside. The press loop dips the
+   key down and momentarily collapses that bottom edge, like it's been
+   tapped, then releases — see `kbd-press-loop` below. */
+.kbd-live {
+  box-shadow: inset 0 1px 0 0 color-mix(in srgb, var(--foreground) 22%, transparent);
+  border-bottom-color: color-mix(in srgb, black 45%, var(--border-strong));
+  animation: kbd-press-loop 6s ease-in-out infinite;
+}
+
+@keyframes kbd-press-loop {
+  0%,
+  96%,
+  100% {
+    transform: translateY(0);
+    border-bottom-width: 2px;
+  }
+  98% {
+    transform: translateY(2px);
+    border-bottom-width: 0px;
+  }
+}
+
+/* Blinking block cursor for the hero search trigger's typing effect. */
+.typing-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 1px;
+  background: var(--accent-link);
+  vertical-align: text-bottom;
+  animation: typing-cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes typing-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kbd-live,
+  .typing-cursor,
+  .drawer-slide-up,
+  .result-count-pulse {
+    animation: none;
+  }
+}
+
+/* Mobile filter drawer's entrance (see components/ui/drawer.tsx). */
+.drawer-slide-up {
+  animation: drawer-slide-up 0.22s ease-out;
+}
+
+@keyframes drawer-slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Quick "tick" when the category page's result count changes, so
+   filtering reads as live rather than a silent page swap. */
+.result-count-pulse {
+  display: inline-block;
+  color: var(--accent-link);
+  animation: result-count-pulse 0.2s ease-out;
+}
+
+@keyframes result-count-pulse {
+  from {
+    transform: scale(1.18);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Optional, very quiet structure cue for the flat Ocean Night sections
+   below the hero — dots, not the skyline, carrying the theme forward.
+   Kept as an opt-in class (not applied by default) so it stays a
+   deliberate choice, not a default everyone has to notice and approve. */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
 }

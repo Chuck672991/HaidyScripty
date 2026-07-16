@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FilterChip } from "./filter-chip";
 import {
   buildCategoryHref,
+  countActiveFilters,
   toggleTag,
   type CategoryFilterCounts,
   type CategoryFilterState,
@@ -27,8 +28,7 @@ interface CategorySidebarProps {
 }
 
 export function CategorySidebar({ basePath, filters, counts }: CategorySidebarProps) {
-  const hasActiveFilters =
-    filters.complexity !== "all" || filters.price !== "all" || filters.tags.length > 0;
+  const hasActiveFilters = countActiveFilters(filters) > 0;
   const availableTags = Object.keys(counts.tags).sort();
 
   return (
@@ -48,33 +48,41 @@ export function CategorySidebar({ basePath, filters, counts }: CategorySidebarPr
       </div>
 
       <FilterGroup label="Complexity">
-        {COMPLEXITY_OPTIONS.map((option) => (
-          <FilterChip
-            key={option.value}
-            active={filters.complexity === option.value}
-            href={buildCategoryHref(basePath, {
-              ...filters,
-              complexity: filters.complexity === option.value ? "all" : option.value,
-            })}
-          >
-            <ChipLabel label={option.label} count={counts.complexity[option.value]} />
-          </FilterChip>
-        ))}
+        {COMPLEXITY_OPTIONS.map((option) => {
+          const count = counts.complexity[option.value];
+          return (
+            <FilterChip
+              key={option.value}
+              active={filters.complexity === option.value}
+              disabled={count === 0}
+              href={buildCategoryHref(basePath, {
+                ...filters,
+                complexity: filters.complexity === option.value ? "all" : option.value,
+              })}
+            >
+              <ChipLabel label={option.label} count={count} />
+            </FilterChip>
+          );
+        })}
       </FilterGroup>
 
       <FilterGroup label="Price">
-        {PRICE_OPTIONS.map((option) => (
-          <FilterChip
-            key={option.value}
-            active={filters.price === option.value}
-            href={buildCategoryHref(basePath, {
-              ...filters,
-              price: filters.price === option.value ? "all" : option.value,
-            })}
-          >
-            <ChipLabel label={option.label} count={counts.price[option.value]} />
-          </FilterChip>
-        ))}
+        {PRICE_OPTIONS.map((option) => {
+          const count = counts.price[option.value];
+          return (
+            <FilterChip
+              key={option.value}
+              active={filters.price === option.value}
+              disabled={count === 0}
+              href={buildCategoryHref(basePath, {
+                ...filters,
+                price: filters.price === option.value ? "all" : option.value,
+              })}
+            >
+              <ChipLabel label={option.label} count={count} />
+            </FilterChip>
+          );
+        })}
       </FilterGroup>
 
       {availableTags.length > 0 && (

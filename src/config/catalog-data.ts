@@ -90,6 +90,30 @@ const values = await promptForValues(schema);
 await writeEnvFile(".env", values);
 console.log("Wrote .env with", Object.keys(values).length, "keys");`,
   },
+  {
+    id: "scr-git-hook-bundler",
+    slug: "git-hook-bundler",
+    categoryId: "cat-automation",
+    name: "Git Hook Bundler",
+    tagline: "Pre-commit, pre-push, and commit-msg hooks in one install.",
+    description:
+      "Bundles lint-staged, Prettier, and conventional-commit validation into a single Husky config — drop it into any repo and stop hand-wiring the same three hooks every time.",
+    timeSavedLabel: "Saves ~30 minutes per repo",
+    complexity: "beginner",
+    pricingModel: "free",
+    priceUsd: null,
+    compatibility: ["Node 18+", "Git 2.9+"],
+    cliCommand: "npx devshortcuts add git-hook-bundler",
+    previewCode: `import { installHooks } from "./lib/install-hooks";
+
+await installHooks({
+  "pre-commit": ["lint-staged"],
+  "commit-msg": ["commitlint --edit $1"],
+  "pre-push": ["npm test -- --run"],
+});
+
+console.log("Hooks installed via Husky");`,
+  },
 ];
 
 export const reviews: Review[] = [
